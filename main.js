@@ -20,13 +20,25 @@ try {
   try {
     THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
   } catch (primaryError) {
+    console.warn('[OMFN] Primary 3D engine CDN failed; trying backup.', primaryError);
     if (loaderStatus) loaderStatus.textContent = 'Restoring the lights…';
-    THREE = await import('https://unpkg.com/three@0.170.0/build/three.module.js');
+    try {
+      THREE = await import('https://unpkg.com/three@0.170.0/build/three.module.js');
+    } catch (backupError) {
+      console.warn('[OMFN] Backup 3D engine CDN failed; trying final provider.', backupError);
+      if (loaderStatus) loaderStatus.textContent = 'Trying the emergency connection…';
+      THREE = await import('https://esm.sh/three@0.170.0');
+    }
   }
 } catch (engineError) {
   console.error('Unable to load the 3D engine from both providers:', engineError);
   document.getElementById('nightLoader')?.classList.add('hidden');
-  document.getElementById('loadError')?.classList.remove('hidden');
+  const panel = document.getElementById('loadError');
+  if (panel) {
+    const detail = panel.querySelector('p');
+    if (detail) detail.textContent = 'The 3D engine could not be downloaded from three providers. Check your internet connection, disable script-blocking extensions for this site, then refresh. Technical detail: ' + (engineError?.message || 'Unknown module loading error');
+    panel.classList.remove('hidden');
+  }
   throw engineError;
 }
 try { await initPlatform(); } catch (platformError) { console.warn('[OMFN] Platform SDK skipped; continuing in browser mode.', platformError); }
@@ -35,7 +47,7 @@ const storage = getPlatformStorage();
 const $=id=>document.getElementById(id);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x08090d);scene.fog=new THREE.FogExp2(0x08090d,.045);
 const camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,90);camera.position.set(0,1.65,5);
-let renderer=null,webglError=null;try{renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'default',failIfMajorPerformanceCaveat:false});if(renderer){renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))};renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;$('game').appendChild(renderer.domElement)}catch(err){webglError=err;console.error('WebGL initialization failed:',err);}
+let renderer=null,webglError=null;try{renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'low-power',failIfMajorPerformanceCaveat:false,stencil:false,depth:true});if(renderer){renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.shadowMap.enabled=false;renderer.outputColorSpace=THREE.SRGBColorSpace;$('game').appendChild(renderer.domElement)}}catch(err){webglError=err;console.error('[OMFN] WebGL initialization failed:',err);}
 const clock=new THREE.Clock();const raycaster=new THREE.Raycaster();const keys={};let started=false,paused=false,dead=false,flashOn=true,floor=1,health=100,battery=100,shards=0,best=Number(storage.getItem('omfn_best')||1),stamina=100,monster=null,exit=null,items=[],walls=[],speed=3.4,yaw=0,pitch=0,velocityY=0,canJump=true,upgradeBought={};
 const SAVE_KEY='omfn_save_v2';let saveData=JSON.parse(storage.getItem(SAVE_KEY)||'{}');let coins=Number(saveData.coins||0),owned=saveData.owned||{},dailyDone=saveData.dailyDone||'',runBanked=false,eventType='normal';
 let tutorialIndex=0,tutorialLaunchAfter=false,tutorialMode=false,tutorialMoved=false,tutorialLooked=false,tutorialSprint=false,tutorialFlash=false,tutorialShard=false;const TUTORIAL_KEY='omfn_tutorial_done_v2';const tutorialSteps=[['MOVE','Use W, A, S, D or the mobile joystick to walk.'],['LOOK AROUND','Move your mouse or drag the right side of the screen.'],['SPRINT','Hold SHIFT or tap RUN to sprint.'],['FLASHLIGHT','Press F or tap FLASH to toggle your light.'],['COLLECT A SHARD','Walk close to the glowing crystal to collect it.'],['FIND THE ELEVATOR','Reach the elevator and press E / USE.']];const SHOP=[{id:'medkit',name:'MEDKIT',desc:'Instantly restore 35 health.',price:80,type:'use'},{id:'battery',name:'BATTERY CELL',desc:'Instantly restore 45 flashlight battery.',price:60,type:'use'},{id:'armor',name:'REINFORCED SUIT',desc:'+20 maximum health on every run.',price:250,type:'perk'},{id:'batteryPro',name:'LONG-LIFE BATTERY',desc:'Flashlight drains 25% slower.',price:200,type:'perk'},{id:'runner',name:'SPRINT TRAINING',desc:'Sprint 15% faster.',price:180,type:'perk'},{id:'magnet',name:'SHARD MAGNET',desc:'Collect shards from twice the distance.',price:300,type:'perk'},{id:'lucky',name:'LUCKY CHARM',desc:'Find one extra shard on every floor.',price:400,type:'perk'},{id:'flashPro',name:'TACTICAL FLASHLIGHT',desc:'Stronger flashlight beam.',price:350,type:'perk'}];
@@ -96,5 +108,5 @@ if(renderer)setupMobile();
 try { buildLobbyScene(); }
 catch (lobbyError) { console.error('[OMFN] Lobby scene failed; opening a safe fallback lobby.', lobbyError); clearWorld(); scene.background=new THREE.Color(0x10090d); camera.position.set(0,1.65,5); camera.lookAt(0,1.65,0); }
 $('menu').classList.remove('hidden');
-const termsVersion='omfn_terms_v1';if(storage.getItem('omfn_terms_accepted')!==termsVersion)$('welcome').classList.remove('hidden');$('termsCheck').onchange=e=>$('acceptTerms').disabled=!e.target.checked;$('acceptTerms').onclick=()=>{if(!$('termsCheck').checked)return;storage.setItem('omfn_terms_accepted',termsVersion);$('welcome').classList.add('hidden')};$('termsLink').onclick=e=>{e.preventDefault();toast('Terms: Play responsibly. Horror content may include frightening scenes. No cheating or exploits.')};$('privacyLink').onclick=e=>{e.preventDefault();toast('Privacy: This prototype stores game progress locally in your browser.')};try { loadingStop(); } catch (e) { console.warn('[OMFN] loadingStop skipped', e); } updateHUD();if(webglError){$('nightLoader')?.classList.add('hidden');$('loadError')?.classList.remove('hidden')}else{window.omfnHideLoader?.()}function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05);update(dt);if(renderer)renderer.render(scene,camera)}loop();
+const termsVersion='omfn_terms_v1';if(storage.getItem('omfn_terms_accepted')!==termsVersion)$('welcome').classList.remove('hidden');$('termsCheck').onchange=e=>$('acceptTerms').disabled=!e.target.checked;$('acceptTerms').onclick=()=>{if(!$('termsCheck').checked)return;storage.setItem('omfn_terms_accepted',termsVersion);$('welcome').classList.add('hidden')};$('termsLink').onclick=e=>{e.preventDefault();toast('Terms: Play responsibly. Horror content may include frightening scenes. No cheating or exploits.')};$('privacyLink').onclick=e=>{e.preventDefault();toast('Privacy: This prototype stores game progress locally in your browser.')};try { loadingStop(); } catch (e) { console.warn('[OMFN] loadingStop skipped', e); } updateHUD();if(webglError){$('nightLoader')?.classList.add('hidden');const p=$('loadError').querySelector('p');if(p)p.textContent='Your browser could not create a WebGL graphics context, so the 3D hotel cannot be drawn. Update your browser and enable hardware acceleration in browser settings, then restart. Technical detail: '+(webglError.message||'WebGL unavailable');$('loadError')?.classList.remove('hidden')}else{window.omfnHideLoader?.()}function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05);update(dt);if(renderer)renderer.render(scene,camera)}loop();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();if(renderer){renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))}});
