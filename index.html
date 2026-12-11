@@ -6,7 +6,6 @@
   <meta name="theme-color" content="#08090d">
   <title>ONE MORE FLOOR — NIGHTMARE</title>
   <link rel="stylesheet" href="./style.css">
-  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 </head>
 <body>
   <div id="game"></div>
@@ -35,6 +34,7 @@
   <div id="upgrade" class="screen hidden"><div class="panel"><div class="eyebrow">SAFE FOR A MOMENT</div><h2>THE ELEVATOR</h2><p>Spend your shards. The next floor is worse.</p><div id="upgradeCards"></div><button id="nextFloor">DESCEND TO THE NEXT FLOOR</button><button id="shopFromUpgrade" class="secondary">OPEN NIGHT SHOP</button></div></div>
   <div id="shop" class="screen hidden"><div class="panel shop-panel"><div class="eyebrow">SPEND YOUR HARD-EARNED COINS</div><h2>NIGHT SHOP</h2><p>Permanent perks stay with you. Consumables work immediately.</p><div class="wallet">YOUR WALLET: <b id="walletCoins">0</b> COINS</div><div id="shopItems"></div><button id="shopClose" class="secondary">BACK</button></div></div><div id="gameover" class="screen hidden"><div class="panel"><div class="eyebrow">SHIFT TERMINATED</div><h1>YOU DIDN'T<br><span>MAKE IT.</span></h1><p id="finalStats"></p><button id="restart">TRY ONE MORE TIME</button><div class="small">The hotel is still waiting.</div></div></div>
   <div id="mobile" class="hidden"><div id="stick"><div id="knob"></div></div><div class="mobile-actions"><button id="lookHint">DRAG TO LOOK</button><button id="mobileFlash">FLASH</button><button id="mobileRun">RUN</button><button id="mobileUse">USE</button></div></div>
-  <script type="module" src="./main.js"></script>
+  <script type="module" src="./main.js" onerror="document.getElementById(\'loadError\').classList.remove(\'hidden\')"></script>
+  <div id="loadError" class="screen hidden"><div class="panel"><div class="eyebrow">GAME LOAD ERROR</div><h2>THE HOTEL DID NOT LOAD</h2><p>Game code could not start. Refresh the page. If the problem continues, check your internet connection and allow JavaScript modules.</p><button onclick="location.reload()">REFRESH GAME</button></div></div>
 </body>
 </html>
