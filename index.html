@@ -25,10 +25,13 @@
       <p class="subtitle">THE NIGHTMARE NEVER ENDS.</p>
       <p class="story">The elevator stopped. The lights went out. Something is moving between the floors. Find the exit, collect what you can, and whatever you hear… don't look back.</p>
       <button id="start">ENTER THE HOTEL</button><button id="shopOpen" class="secondary">NIGHT SHOP · <span id="menuCoins">YOUR COINS</span></button><div class="daily">DAILY CHALLENGE: REACH FLOOR 5 · REWARD 120 COINS</div>
-      <div class="hint">WASD MOVE · MOUSE LOOK · SHIFT SPRINT · F FLASHLIGHT · E INTERACT</div>
+      <div class="lobby-actions"><button id="tutorialOpen" class="secondary">HOW TO PLAY</button><button id="settingsOpen" class="secondary">CONTROLS</button></div>
+      <div class="lobby-stats"><span>BEST FLOOR <b id="menuBest">1</b></span><span>COINS <b id="lobbyCoins">0</b></span></div>
+      <div class="hint">WASD MOVE · MOUSE LOOK · SHIFT SPRINT · F FLASHLIGHT · E INTERACT · SPACE JUMP</div>
       <div class="small">Headphones recommended. Survive as many floors as you can.</div>
     </div>
   </div>
+  <div id="tutorial" class="screen hidden"><div class="panel tutorial-panel"><div class="eyebrow">FIRST NIGHT OR NEED A REFRESH?</div><div class="tutorial-count" id="tutorialCount">TRAINING 1 / 5</div><h2 id="tutorialTitle">WELCOME TO THE HOTEL</h2><p id="tutorialText">Your goal is simple: survive, collect shards and reach the elevator.</p><div class="tutorial-tip" id="tutorialTip">Keep your flashlight ready. Something is hunting you.</div><div class="tutorial-buttons"><button id="tutorialSkip" class="secondary">SKIP TUTORIAL</button><button id="tutorialNext">NEXT</button></div></div></div>
   <div id="upgrade" class="screen hidden"><div class="panel"><div class="eyebrow">SAFE FOR A MOMENT</div><h2>THE ELEVATOR</h2><p>Spend your shards. The next floor is worse.</p><div id="upgradeCards"></div><button id="nextFloor">DESCEND TO THE NEXT FLOOR</button><button id="shopFromUpgrade" class="secondary">OPEN NIGHT SHOP</button></div></div>
   <div id="shop" class="screen hidden"><div class="panel shop-panel"><div class="eyebrow">SPEND YOUR HARD-EARNED COINS</div><h2>NIGHT SHOP</h2><p>Permanent perks stay with you. Consumables work immediately.</p><div class="wallet">YOUR WALLET: <b id="walletCoins">0</b> COINS</div><div id="shopItems"></div><button id="shopClose" class="secondary">BACK</button></div></div><div id="gameover" class="screen hidden"><div class="panel"><div class="eyebrow">SHIFT TERMINATED</div><h1>YOU DIDN'T<br><span>MAKE IT.</span></h1><p id="finalStats"></p><button id="restart">TRY ONE MORE TIME</button><div class="small">The hotel is still waiting.</div></div></div>
   <div id="mobile" class="hidden"><div id="stick"><div id="knob"></div></div><div class="mobile-actions"><button id="lookHint">DRAG TO LOOK</button><button id="mobileFlash">FLASH</button><button id="mobileRun">RUN</button><button id="mobileUse">USE</button></div></div>
