@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#08090d">
+  <title>ONE MORE FLOOR — NIGHTMARE</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="vignette"></div>
+  <header id="hud" class="hidden">
+    <div class="hud-left"><div class="eyebrow">NIGHT SHIFT</div><div id="floor">FLOOR 01</div><div id="objective">FIND THE EXIT</div></div>
+    <div class="hud-right"><div class="stat">HEALTH <b id="health">100</b></div><div class="stat">BATTERY <b id="battery">100</b></div><div class="stat">SHARDS <b id="shards">0</b></div></div>
+  </header>
+  <div id="crosshair" class="hidden">+</div>
+  <div id="prompt"></div>
+  <div id="toast"></div>
+  <div id="menu" class="screen">
+    <div class="panel">
+      <div class="eyebrow">SOMEWHERE BETWEEN HERE AND HELL</div>
+      <h1>ONE MORE<br><span>FLOOR</span></h1>
+      <p class="subtitle">THE NIGHTMARE NEVER ENDS.</p>
+      <p class="story">The elevator stopped. The lights went out. Something is moving between the floors. Find the exit, collect what you can, and whatever you hear… don't look back.</p>
+      <button id="start">ENTER THE HOTEL</button>
+      <div class="hint">WASD MOVE · MOUSE LOOK · SHIFT SPRINT · F FLASHLIGHT · E INTERACT</div>
+      <div class="small">Headphones recommended. Survive as many floors as you can.</div>
+    </div>
+  </div>
+  <div id="upgrade" class="screen hidden"><div class="panel"><div class="eyebrow">SAFE FOR A MOMENT</div><h2>THE ELEVATOR</h2><p>Spend your shards. The next floor is worse.</p><div id="upgradeCards"></div><button id="nextFloor">DESCEND TO THE NEXT FLOOR</button></div></div>
+  <div id="gameover" class="screen hidden"><div class="panel"><div class="eyebrow">SHIFT TERMINATED</div><h1>YOU DIDN'T<br><span>MAKE IT.</span></h1><p id="finalStats"></p><button id="restart">TRY ONE MORE TIME</button><div class="small">The hotel is still waiting.</div></div></div>
+  <div id="mobile" class="hidden"><div id="stick"><div id="knob"></div></div><div class="mobile-actions"><button id="lookHint">DRAG TO LOOK</button><button id="mobileFlash">FLASH</button><button id="mobileRun">RUN</button><button id="mobileUse">USE</button></div></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
