@@ -1,4 +1,5 @@
 import { initPlatform, getPlatformStorage, gameplayStart, gameplayStop, loadingStop } from './crazygames.js';
+window.omfnHideLoader = () => document.getElementById('nightLoader')?.classList.add('hidden');
 let THREE;
 const loaderStatus = document.getElementById('loaderStatus');
 try {
