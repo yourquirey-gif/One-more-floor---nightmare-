@@ -50,3 +50,6 @@ A GitHub Actions workflow is included at `.github/workflows/deploy.yml`.
 
 ## Known limitations
 This remains a prototype and has not yet completed full browser/device QA. It does not currently include real online multiplayer, cloud accounts, anti-cheat, CrazyGames/Poki SDK integration, full room procedural generation, or a finished collision/stealth system.
+
+
+Startup recovery: the game now tries three independent Three.js CDNs and uses a low-power WebGL renderer configuration for wider browser compatibility. If graphics initialization is unavailable, the error panel explains the browser-side requirement.
