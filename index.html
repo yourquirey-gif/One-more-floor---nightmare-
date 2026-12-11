@@ -19,19 +19,21 @@
   <div id="crosshair" class="hidden">+</div>
   <div id="prompt"></div>
   <div id="toast"></div>
-  <div id="menu" class="screen">
-    <div class="panel">
-      <div class="eyebrow">SOMEWHERE BETWEEN HERE AND HELL</div>
-      <h1>ONE MORE<br><span>FLOOR</span></h1>
-      <p class="subtitle">THE NIGHTMARE NEVER ENDS.</p>
-      <p class="story">The elevator stopped. The lights went out. Something is moving between the floors. Find the exit, collect what you can, and whatever you hear… don't look back.</p>
-      <button id="start">ENTER THE HOTEL</button><button id="shopOpen" class="secondary">NIGHT SHOP · <span id="menuCoins">YOUR COINS</span></button><div class="daily">DAILY CHALLENGE: REACH FLOOR 5 · REWARD 120 COINS</div>
-      <div class="lobby-actions"><button id="tutorialOpen" class="secondary">HOW TO PLAY</button><button id="settingsOpen" class="secondary">CONTROLS</button></div>
-      <div class="lobby-stats"><span>BEST FLOOR <b id="menuBest">1</b></span><span>COINS <b id="lobbyCoins">0</b></span></div>
-      <div class="hint">WASD MOVE · MOUSE LOOK · SHIFT SPRINT · F FLASHLIGHT · E INTERACT · SPACE JUMP</div>
-      <div class="small">Headphones recommended. Survive as many floors as you can.</div>
+  <div id="menu" class="screen lobby-screen">
+    <div class="lobby-brand"><div class="brand-kicker">THE HOTEL HAS BEEN WAITING</div><h1>ONE MORE<br><span>FLOOR</span></h1><div class="brand-sub">NIGHTMARE</div><p>Every floor has a secret. Every shadow has a hunger.</p>
+      <button id="start" class="lobby-primary">▶ &nbsp; ENTER THE HOTEL</button>
+      <div class="lobby-menu-grid"><button id="tutorialOpen" class="secondary">✦ &nbsp; TRAINING</button><button id="shopOpen" class="secondary">♜ &nbsp; NIGHT SHOP</button><button id="settingsOpen" class="secondary">⚙ &nbsp; CONTROLS</button></div>
+      <div class="lobby-foot">WASD MOVE · SHIFT SPRINT · F FLASHLIGHT · E INTERACT</div>
+    </div>
+    <div class="lobby-character-wrap"><div class="lobby-character"><i class="char-head"></i><i class="char-body"></i><i class="char-arm left"></i><i class="char-arm right"></i><i class="char-leg left"></i><i class="char-leg right"></i></div><div class="character-shadow"></div><div class="character-label">NIGHT GUARD <span>• SURVIVOR</span></div></div>
+    <div class="lobby-right"><div class="player-card"><div class="player-avatar">NG</div><div><b>NIGHT GUARD</b><small>LEVEL 01 · ROOKIE</small></div><div class="wallet-chip">◉ <b id="menuCoins">0</b></div></div>
+      <div class="lobby-widget"><small>YOUR RECORD</small><strong>FLOOR <b id="menuBest">1</b></strong><span>Best survival run</span></div>
+      <div class="lobby-widget mission-widget"><small>DAILY CHALLENGE</small><strong>REACH FLOOR 5</strong><span>Reward: 120 coins</span><div class="mission-line"><i></i></div></div>
+      <div class="lobby-warning">⚠ HEADPHONES RECOMMENDED<br><span>Don't trust the silence.</span></div>
     </div>
   </div>
+  <div id="welcome" class="screen welcome-screen hidden"><div class="welcome-panel"><div class="eyebrow">BEFORE YOU ENTER</div><h2>WELCOME TO<br><span>THE NIGHTMARE</span></h2><p class="welcome-intro">Please review the experience details and agree before continuing.</p><div class="welcome-columns"><div><b>GAME SPECIFICATIONS</b><ul><li>3D first-person horror survival</li><li>100+ floors to explore</li><li>Keyboard, mouse and touch controls</li><li>Headphones recommended</li><li>Progress saved on this browser / supported platform</li></ul></div><div><b>PLAYER AGREEMENT</b><ul><li>Game contains horror themes and jump scares.</li><li>Play responsibly and take breaks.</li><li>Do not exploit bugs or cheat.</li><li>Respect other players where applicable.</li><li>Online multiplayer is not currently available.</li></ul></div></div><label class="agreement"><input id="termsCheck" type="checkbox"><span>I have read and agree to the <a href="#" id="termsLink">Terms & Conditions</a> and <a href="#" id="privacyLink">Privacy Notice</a>.</span></label><p class="welcome-note">This is a browser game. Local progress may be lost if browser data is cleared.</p><button id="acceptTerms" disabled>ACCEPT & CONTINUE</button></div></div>
+  <div id="trainingHUD" class="training-hud hidden"><small>YOUR FIRST NIGHT · SAFE TRAINING</small><strong id="trainingTitle">STEP 1 — MOVE</strong><span id="trainingDesc">Use W, A, S, D to move around.</span><div class="training-progress"><i id="trainingProgress"></i></div><button id="trainingExit" class="secondary">EXIT TRAINING</button></div>
   <div id="tutorial" class="screen hidden"><div class="panel tutorial-panel"><div class="eyebrow">FIRST NIGHT OR NEED A REFRESH?</div><div class="tutorial-count" id="tutorialCount">TRAINING 1 / 5</div><h2 id="tutorialTitle">WELCOME TO THE HOTEL</h2><p id="tutorialText">Your goal is simple: survive, collect shards and reach the elevator.</p><div class="tutorial-tip" id="tutorialTip">Keep your flashlight ready. Something is hunting you.</div><div class="tutorial-buttons"><button id="tutorialSkip" class="secondary">SKIP TUTORIAL</button><button id="tutorialNext">NEXT</button></div></div></div>
   <div id="upgrade" class="screen hidden"><div class="panel"><div class="eyebrow">SAFE FOR A MOMENT</div><h2>THE ELEVATOR</h2><p>Spend your shards. The next floor is worse.</p><div id="upgradeCards"></div><button id="nextFloor">DESCEND TO THE NEXT FLOOR</button><button id="shopFromUpgrade" class="secondary">OPEN NIGHT SHOP</button></div></div>
   <div id="shop" class="screen hidden"><div class="panel shop-panel"><div class="eyebrow">SPEND YOUR HARD-EARNED COINS</div><h2>NIGHT SHOP</h2><p>Permanent perks stay with you. Consumables work immediately.</p><div class="wallet">YOUR WALLET: <b id="walletCoins">0</b> COINS</div><div id="shopItems"></div><button id="shopClose" class="secondary">BACK</button></div></div><div id="gameover" class="screen hidden"><div class="panel"><div class="eyebrow">SHIFT TERMINATED</div><h1>YOU DIDN'T<br><span>MAKE IT.</span></h1><p id="finalStats"></p><button id="restart">TRY ONE MORE TIME</button><div class="small">The hotel is still waiting.</div></div></div>
