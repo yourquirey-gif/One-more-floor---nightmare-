@@ -18,16 +18,16 @@ const loaderStatus = document.getElementById('loaderStatus');
 try {
   if (loaderStatus) loaderStatus.textContent = 'Loading the hotel…';
   try {
-    THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+    THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
   } catch (primaryError) {
     console.warn('[OMFN] Primary 3D engine CDN failed; trying backup.', primaryError);
     if (loaderStatus) loaderStatus.textContent = 'Restoring the lights…';
     try {
-      THREE = await import('https://unpkg.com/three@0.170.0/build/three.module.js');
+      THREE = await import('https://unpkg.com/three@0.160.0/build/three.module.js');
     } catch (backupError) {
       console.warn('[OMFN] Backup 3D engine CDN failed; trying final provider.', backupError);
       if (loaderStatus) loaderStatus.textContent = 'Trying the emergency connection…';
-      THREE = await import('https://esm.sh/three@0.170.0');
+      THREE = await import('https://esm.sh/three@0.160.0');
     }
   }
 } catch (engineError) {
